@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0E0F11">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Treino 2027">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Treino 2027</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script>
+    // Aplica tema e perfil antes de desenhar a página, para não piscar.
+    (function () {
+      var t, p;
+      try { t = localStorage.getItem('t27.tema'); p = localStorage.getItem('t27.perfil'); } catch (e) {}
+      if (t !== 'claro' && t !== 'escuro') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+      }
+      document.documentElement.setAttribute('data-tema', t);
+      if (p) document.documentElement.setAttribute('data-perfil', p);
+    })();
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo" id="topo" hidden>
+    <div class="topo-linha">
+      <button class="perfil-botao" id="trocar-perfil" type="button"></button>
+      <nav class="navegacao" id="navegacao" aria-label="Telas">
+        <button type="button" data-tela="hoje">Hoje</button>
+        <button type="button" data-tela="semana">Semana</button>
+        <button type="button" data-tela="ano">Ano</button>
+        <button type="button" data-tela="guia">Guia</button>
+      </nav>
+      <button class="icone-botao" id="trocar-tema" type="button"></button>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1"></main>
+  <dialog class="painel" id="painel" aria-labelledby="painel-titulo"></dialog>
+  <dialog class="ajuste" id="ajuste" aria-labelledby="ajuste-titulo"></dialog>
+  <noscript>Este site precisa de JavaScript para mostrar o plano.</noscript>
+  <script src="js/dados.js"></script>
+  <script src="js/plano.js"></script>
+  <script src="js/animacoes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
